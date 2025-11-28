@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<head>
+    <title>Document</title>
+    <style>
+        nav {
+            width: 1200px;
+      display: flex;
+      justify-content: center;
+      background-color: #005fa3;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 14px 20px;
+      display: block;
+    }
+        body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .box-top{
+            width: 1200px;
+            height: 120px;
+            background-color: rgb(94, 212, 149);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        
+        .box{
+            display: flex;
+            width: 1200px;
+            height: 500px;
+           background-color: white;
+           border-right: 1px solid #ccc;
+           border-left: 1px solid #ccc ; 
+        }
+
+
+        
+
+        input{
+            font-size: 20px;
+            background-color: white;
+            border: 0.5px solid #ccc;
+            border-radius: 10px;
+            width: 350px;
+            height: 40px;
+        }
+
+        label{
+            font-weight: 700;
+            font-size: 20px;
+            color: blue;
+        }
+
+        #firstbox{
+            width: 600px;
+            height: 250px;
+        }
+
+        #secondbox{
+            width: 600px;
+            height: 250px;
+        }
+
+        #i1{
+            padding-top: 20px;
+            padding-left: 150px;
+        }
+
+        #i8{
+           font-size: 20px;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            width: 350px;
+            height: 45px;
+        }
+
+        #i6{
+            padding-top: 20px;
+            padding-left: 150px;
+        }
+
+
+        #btn{
+            display: flex;
+            width: 1200px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom:1px solid #ccc;
+            border-right:1px solid #ccc;
+            border-left:1px solid #ccc;
+        }
+
+        #prologo{
+            padding-top: 20px;
+            display: flex;
+            width: 1200px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-left: 20px solid blue;
+            border-right: 20px solid blue;
+            border-top: 20px solid blue;
+        }
+
+        
+        button{
+            width: 300px;
+            height: 40px;
+            color: white;
+            background-color: rgb(72, 212, 138);
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 30px;
+            border: 1px solid black;
+        }
+
+        .box-bottom{
+            width: 1200px;
+            height: 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: grey;
+        }
+
+        h3{
+            color: darkblue;
+            font-weight: 700;
+
+        }
+
+    </style>
+</head>
+<body>
+    <div class="box-top">
+        <h1>COURSE BLOOM</h1>
+        <h3>Register your course here!!!</h3>
+       
+    </div>
+    <nav>
+    <a href="http://127.0.0.1:5500/flipkart/home.html">Go to Home Page</a>
+  </nav>
+    
+    <div class="box" width="100%">
+        <div id="firstbox">
+            <div id="i1">
+                <label>Name</label><br>
+        <input id="in"><br>
+            </div>
+        <div id="i1">
+                <label>Date of birth</label><br>
+        <input type="date" id="in"><br>
+            </div>
+        <div id="i1">
+                <label>E-mail</label><br>
+        <input type="email" id="in" placeholder="eg:abc@gmail.com"><br>
+            </div>
+
+            <div id="i1">
+                <label>Gender</label><br>
+                <select id="i8">
+                    <option>---select---</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+            </div>
+
+            <div id="i1">
+
+                <label>Pincode</label><br>
+        <input type="number" id="in" placeholder="must contains 6 numbers"><br>
+            </div>
+        </div>
+
+        <div id="secondbox">
+           <div id="i6">
+                <label>Field of study</label><br>
+        <input id="in" placeholder="eg:12th"><br>
+            </div>
+
+            <div id="i6">
+                <label>preferred course</label><br>
+        <select id="i8">
+                    <option>---select---</option>
+                     <option>Web Development</option>
+                    <option>C programming</option>
+                    <option>python</option>
+                     <option>C++</option>
+                      <option>java</option>
+                       <option>SQL</option>
+                </select><br>
+            </div>
+
+            <div id="i6">
+                <label>Address</label><br>
+        <input id="in"><br>
+            </div>
+
+            <div id="i6">
+                <label>District</label><br>
+        <input id="in" placeholder="eg:Tamilnadu"><br>
+            </div>
+
+            <div id="i6">
+                <label>State</label><br>
+        <input id="in" placeholder="eg:coimbatore"><br>
+            </div>
+        </div>
+
+    </div>
+    <div id="btn">
+            <button onclick="regs()">CREATE ACCOUNT</button>   
+        </div> 
+    <div class="box-bottom">
+        <h3>&copy; 2007 - 2025 copy rights reserved</h3>
+    </div>
+</body>
+<script>
+    function regs()
+    {
+        var a = document.getElementById("in").value;
+    if(a=="")
+    {
+        alert("all fields must be field");
+    }
+
+    else
+    {
+        alert("Registration successful!!!");
+        window.location.replace("http://127.0.0.1:5500/flipkart/home.html");
+    }
+    }
+    
+</script>
+</html>

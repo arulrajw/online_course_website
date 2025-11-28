@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Selection & Schedule</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f7f9;
+    }
+
+    header {
+      background: #0078d7;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #005fa3;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 14px 20px;
+      display: block;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #333;
+    }
+    .courses {
+      margin: 20px auto;
+      max-width: 500px;
+      padding: 15px;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .courses label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #eee;
+    }
+    .highlight {
+      background: #cce5ff;
+      font-weight: bold;
+    }
+
+    #btn{
+        display: flex;
+        justify-content: center;
+        padding-top: 20px;
+    }
+
+    button{
+        width: 200px;
+        height: 30px;
+        background-color: blue;
+        font-weight: 700;
+        border-radius: 10px;
+        color: white;
+    }
+
+    #btn{
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+    <header>
+    <h1>Coursebloom</h1>
+    <p>Your gateway to smarter learning</p>
+  </header>
+
+  <nav>
+    <a href="http://127.0.0.1:5500/flipkart/indro.html">Register</a>
+    <a href="http://127.0.0.1:5500/flipkart/courses.html">Courses</a>
+    <a href="http://127.0.0.1:5500/flipkart/contact.html">Contact</a>
+  </nav>
+  <h1>Course Selection</h1>
+
+  
+  <div class="courses">
+    <label><input type="checkbox" value="course 1"> C- Programming  (Mon 9-10)</label>
+    <label><input type="checkbox" value="course 2"> Python(Tue 10-11)</label>
+    <label><input type="checkbox" value="course 3"> C++(Wed 2-4)</label>
+    <label><input type="checkbox" value="course 4"> java (Thu 11-12)</label>
+    <label><input type="checkbox" value="course 5"> web Development (Fri 9-10)</label>
+  </div>
+
+  <h2>Weekly Schedule</h2>
+  <table>
+    <tr>
+      <th>Day</th><th>9-10</th><th>10-11</th><th>11-12</th><th>2-4</th>
+    </tr>
+    <tr><td>Mon</td><td id="Mon-9"></td><td></td><td></td><td></td></tr>
+    <tr><td>Tue</td><td></td><td id="Tue-10"></td><td></td><td></td></tr>
+    <tr><td>Wed</td><td></td><td></td><td></td><td id="Wed-2"></td></tr>
+    <tr><td>Thu</td><td></td><td></td><td id="Thu-11"></td><td></td></tr>
+    <tr><td>Fri</td><td id="fri-9"></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div id="btn">
+    <button onclick="clickme()">submit</button>
+  </div>
+
+  <script>
+    const scheduleMap = {
+      "course 1": { cell: "Mon-9", text: "C-program" },
+      "course 2": { cell: "Tue-10", text: "python" },
+      "course 3": { cell: "Wed-2", text: "C++" },
+      "course 4": { cell: "Thu-11", text: "java" },
+      "course 5": { cell: "fri-9", text: "Webdevelopment" },
+
+    };
+
+
+
+
+    document.querySelectorAll(".courses input").forEach(box => {
+      box.addEventListener("change", () => {
+        const info = scheduleMap[box.value];
+        const cell = document.getElementById(info.cell);
+        if (box.checked) {
+          cell.textContent = info.text;
+          cell.classList.add("highlight");
+        } else {
+          cell.textContent = "";
+          cell.classList.remove("highlight");
+          
+        }
+      });
+    });
+
+
+    function clickme()
+    {
+      alert("course scduleled successfully")
+    }
+
+    
+
+  </script>
+</body>
+</html>
